@@ -5,7 +5,6 @@ A Procfile is included in this project that instructs AWS Elastic Beanstalk to s
 To deploy to Elastic Beanstalk, an IAM user with the necessary permissions must be created.
 
 ## Create IAM User
-
 1. Login to AWS.
 2. In the Services dropdown in the top left, search for **IAM** and select the service with the description "Manage access to AWS resources".
 3. In the panel on the left side of the screen, under _Access management_, click on "Users".
@@ -33,7 +32,6 @@ To deploy to Elastic Beanstalk, an IAM user with the necessary permissions must 
 Once an IAM user has been created, the Elastic Beanstalk environment can be created.
 
 ## Create Environment
-
 1. In the Services dropdown in the top left, search for **Elastic Beanstalk** and select the service with the description "Run and Manage Web Apps".
 2. Click "Create environment".
 3. Under Application information, enter an application name. Optionally, under Environment information, enter a custom domain.
@@ -42,7 +40,6 @@ Once an IAM user has been created, the Elastic Beanstalk environment can be crea
 We must now upload our project code to the environment.
 
 ## Upload Project
-
 1. In the project directory, create a `.zip` archive containing the following:
     - `client`
     - `server`
@@ -57,3 +54,7 @@ We must now upload our project code to the environment.
 8. In the EC2 instance profile dropdown, select the role you created, then click Skip to review.
 9. At the very bottom, click Submit.
 10. The environment will begin deploying the project. This may take a while. The environment will be ready when the Health changes from Pending to Warning.
+
+## Uploading Newer Versions
+1. In the environment view, click on the orange button labeled "Upload and Deploy" and repeat the process for uploading the `.zip` archive containing the project.
+2. If anything goes unexpectedly, you can click on the "Logs" tab and request logs to view any errors.
